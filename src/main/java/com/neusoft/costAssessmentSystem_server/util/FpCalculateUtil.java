@@ -1,0 +1,66 @@
+package com.neusoft.costAssessmentSystem_server.util;
+
+public class FpCalculateUtil {
+
+    public static int calculateFp(String functionType, String complexity) {
+        int result = -1;
+        switch (functionType) {
+            case "ILF" :
+                if (complexity.equals("低")) {
+                    result = 7;
+                }
+                else if (complexity.equals("中")){
+                    result = 10;
+                }
+                else {
+                    result = 15;
+                }
+                break;
+            case "EIF" :
+                if (complexity.equals("低")) {
+                    result = 5;
+                }
+                else if (complexity.equals("中")){
+                    result = 7;
+                }
+                else {
+                    result = 10;
+                }
+                break;
+            case "EI" :
+                if (complexity.equals("低")) {
+                    result = 3;
+                }
+                else if (complexity.equals("中")){
+                    result = 4;
+                }
+                else {
+                    result = 6;
+                }
+                break;
+            case "EO" :
+                if (complexity.equals("低")) {
+                    result = 4;
+                }
+                else if (complexity.equals("中")){
+                    result = 5;
+                }
+                else {
+                    result = 7;
+                }
+                break;
+            case "EQ" :
+                if (complexity.equals("低")) {
+                    result = 3;
+                }
+                else if (complexity.equals("中")){
+                    result = 4;
+                }
+                else {
+                    result = 6;
+                }
+                break;
+        }
+        return result;
+    }
+}

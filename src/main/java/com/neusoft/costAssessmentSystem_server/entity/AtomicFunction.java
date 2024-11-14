@@ -1,0 +1,65 @@
+package com.neusoft.costAssessmentSystem_server.entity;
+
+import com.neusoft.costAssessmentSystem_server.util.FpCalculateUtil;
+
+// 最小子功能
+public class AtomicFunction {
+    private String functionName; //不能重名
+    private int belongProjectId; //所属的项目的Id
+    private String functionType; // ILF/EIF/EI/EO/EQ
+    private String complexity; // 低/中/高
+    private int fp;
+
+    public AtomicFunction() {}
+
+    public AtomicFunction(String functionName, int belongProjectId, String functionType, String complexity) {
+        this.functionName = functionName;
+        this.belongProjectId = belongProjectId;
+        this.functionType = functionType;
+        this.complexity = complexity;
+        this.fp = FpCalculateUtil.calculateFp(functionType, complexity);
+    }
+
+    public String getFunctionName() {
+        return functionName;
+    }
+
+    public void setFunctionName(String functionName) {
+        this.functionName = functionName;
+    }
+
+    public int getBelongProjectId() {
+        return belongProjectId;
+    }
+
+    public void setBelongProjectId(int belongProjectId) {
+        this.belongProjectId = belongProjectId;
+    }
+
+    public String getFunctionType() {
+        return functionType;
+    }
+
+    public void setFunctionType(String functionType) {
+        this.functionType = functionType;
+        fp = FpCalculateUtil.calculateFp(functionType, complexity);
+    }
+
+    public String getComplexity() {
+        return complexity;
+    }
+
+    public void setComplexity(String complexity) {
+        this.complexity = complexity;
+        fp = FpCalculateUtil.calculateFp(functionType, complexity);
+    }
+
+    public int getFp() {
+        fp = FpCalculateUtil.calculateFp(functionType, complexity);
+        return fp;
+    }
+
+    public void setFp(int fp) {
+        this.fp = fp;
+    }
+}
