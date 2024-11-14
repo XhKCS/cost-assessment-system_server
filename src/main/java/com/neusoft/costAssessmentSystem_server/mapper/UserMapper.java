@@ -19,14 +19,14 @@ public interface UserMapper {
 
     // 业务不需要删除用户
 
-    //根据公司名称选出所有属于该公司的用户
-    @Select("select * from t_user where belongCompany=#{belongCompany}")
-    List<User> selectUsersByCompany(String belongCompany);
+    //根据公司名称选出所有属于该公司的评估师
+    @Select("select * from t_user where belongCompany=#{belongCompany} and userType=2")
+    List<User> selectEvaluatorsByCompany(String belongCompany);
 
     // MySQL不允许在单个 @Update 注解中执行多个更新操作，所以要将上面的方法拆成两个单独的update，并在biz层让它们同时执行
     // 更新user表
     @Update("update t_user set userName=#{e.userName}, phoneNumber=#{e.phoneNumber}, email=#{e.email}, " +
-            "password=#{e.password}, userType=#{e.userType}, belongCompany=#{e.belongCompany} where userName=#{userName_before}")
+            "password=#{e.password}, userType=#{e.userType} where userName=#{userName_before}")
     public int updateUser(@Param("e") User updatedUser, @Param("userName_before") String userName_before);
 
     // 更新company表

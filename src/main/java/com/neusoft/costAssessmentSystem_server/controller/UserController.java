@@ -133,6 +133,14 @@ public class UserController {
         User user = (User) httpServletRequest.getSession().getAttribute("user");
         //获取到更改之前的用户名
         String userName_before = user.getUserName();
+        if ( !updatedUser.getUserName().equals(userName_before)) {
+            User checkUser = userBiz.getUserByName(updatedUser.getUserName());
+            if (checkUser != null) {
+                response.put("isOk", false);
+                response.put("msg", "该用户名已存在，更新失败");
+                return response;
+            }
+        }
         boolean isOk = userBiz.updateUser(updatedUser, userName_before);
         if (isOk) {
             response.put("isOk", true);

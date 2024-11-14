@@ -35,15 +35,19 @@ public class UserBiz {
 
     public boolean updateUser(User updatedUser, String userName_before) {
         // 在Controller层注意判断更改后的用户名是否为空或与与其他用户名重复
-        return mapper.updateUser(updatedUser, userName_before)>0
-                && mapper.updateCompany(updatedUser, userName_before)>0;
+        if (updatedUser.getUserType() == 1) { //企业管理员
+            return mapper.updateUser(updatedUser, userName_before)>0
+                    && mapper.updateCompany(updatedUser, userName_before)>0;
+        } else { //评估师
+            return mapper.updateUser(updatedUser, userName_before) > 0;
+        }
     }
 
     public List<User> getAllUsers() {
         return mapper.selectAllUsers();
     }
 
-    public List<User> getUsersByCompany(String belongCompany) {
-        return mapper.selectUsersByCompany(belongCompany);
+    public List<User> getEvaluatorsByCompany(String belongCompany) {
+        return mapper.selectEvaluatorsByCompany(belongCompany);
     }
 }

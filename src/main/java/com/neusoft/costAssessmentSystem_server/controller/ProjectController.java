@@ -1,13 +1,16 @@
 package com.neusoft.costAssessmentSystem_server.controller;
 
 import com.neusoft.costAssessmentSystem_server.biz.ProjectBiz;
+import com.neusoft.costAssessmentSystem_server.biz.UserBiz;
 import com.neusoft.costAssessmentSystem_server.entity.Project;
+import com.neusoft.costAssessmentSystem_server.entity.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -15,6 +18,9 @@ import java.util.Map;
 public class ProjectController {
     @Autowired
     private ProjectBiz projectBiz;
+
+    @Autowired
+    private UserBiz userBiz;
 
     @RequestMapping("/create")
     public Map<String, Object> createProject(@RequestBody Map<String,String> request) {
@@ -35,6 +41,12 @@ public class ProjectController {
             response.put("msg", "该项目名称已存在");
             return response;
         }
+        User evaluator = userBiz.getUserByName(evaluatorName);
+        if (evaluator == null || evaluator.getUserType()!=2) {
+            response.put("isOk", false);
+            response.put("msg", "不存在该名称的评估师");
+            return response;
+        }
         Project newProject = new Project(projectName, belongCompany, evaluatorName, functionDescription);
         boolean isOk = projectBiz.createProject(newProject);
         if (isOk) {
@@ -46,6 +58,63 @@ public class ProjectController {
         }
         return response;
     }
+
+    @RequestMapping("/listAll")
+    public Map<String, Object> listAll() {
+        Map<String, Object> response = new HashMap<>();
+        List<Project> projectList = projectBiz.getAllProjects();
+        response.put("projectList", projectList);
+        response.put("msg", "查询成功");
+
+        return response;
+    }
+
+    @RequestMapping("/listByCompany")
+    public Map<String, Object> listProjectsByCompany(@RequestBody Map<String,String> request) {
+        Map<String, Object> response = new HashMap<>();
+        String belongCompany = request.get("belongCompany");
+        List<Project> projectList = projectBiz.getProjectsByCompany(belongCompany);
+        if (projectList != null && !projectList.isEmpty()) {
+            response.put("projectList", projectList);
+            response.put("msg", "查询成功");
+        } else {
+            response.put("projectList", null);
+            response.put("msg", "查询失败");
+        }
+        return response;
+    }
+
+    @RequestMapping("/listByEvaluator")
+    public Map<String, Object> listProjectsByEvaluator(@RequestBody Map<String,String> request) {
+        Map<String, Object> response = new HashMap<>();
+        String evaluatorName = request.get("evaluatorName");
+        List<Project> projectList = projectBiz.getProjectsByEvaluator(evaluatorName);
+        if (projectList != null && !projectList.isEmpty()) {
+            response.put("projectList", projectList);
+            response.put("msg", "查询成功");
+        } else {
+            response.put("projectList", null);
+            response.put("msg", "查询失败");
+        }
+        return response;
+    }
+
+    @RequestMapping("/getById")
+    public Map<String, Object> getProjectById(@RequestBody Map<String, Object> request) {
+        Map<String, Object> response = new HashMap<>();
+        int projectId = (int) request.get("projectId");
+        Project project = projectBiz.getProjectById(projectId);
+        if (project != null ) {
+            response.put("project", project);
+            response.put("msg", "查询成功");
+        } else {
+            response.put("project", null);
+            response.put("msg", "查询失败");
+        }
+        return response;
+    }
+
+
 
 
 }
