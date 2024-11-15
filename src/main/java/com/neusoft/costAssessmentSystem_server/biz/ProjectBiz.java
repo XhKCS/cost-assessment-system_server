@@ -57,7 +57,7 @@ public class ProjectBiz {
             ufp += func.getFp();
         }
         updatedProject.setUfp(ufp);
-        // 获取该项目对应的fpAFDetail
+        // 获取该项目对应的fpAfDetail
 
         return projectMapper.updateFpEvaluation(updatedProject) > 0;
     }

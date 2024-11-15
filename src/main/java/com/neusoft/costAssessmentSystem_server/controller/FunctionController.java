@@ -22,7 +22,7 @@ public class FunctionController {
     @Autowired
     private ProjectBiz projectBiz;
 
-    @RequestMapping("/addFunction")
+    @RequestMapping("/add")
     public Map<String, Object> addFunction(@RequestBody Map<String,Object> request) {
         Map<String, Object> response = new HashMap<>();
         String functionName = (String) request.get("functionName");

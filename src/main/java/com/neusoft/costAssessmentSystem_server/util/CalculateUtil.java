@@ -1,6 +1,6 @@
 package com.neusoft.costAssessmentSystem_server.util;
 
-public class FpCalculateUtil {
+public class CalculateUtil {
 
     public static int calculateFp(String functionType, String complexity) {
         int result = -1;
@@ -68,5 +68,15 @@ public class FpCalculateUtil {
                 break;
         }
         return result;
+    }
+
+    public static double calculateVaf(String gscValues) {
+        int sum_di = 0;
+        for (int i=0; i < 14; i++) {
+            sum_di += (int)(gscValues.charAt(i) - '0');
+        }
+        double vaf = sum_di * 0.01 + 0.65;
+        System.out.println("vaf = "+vaf);
+        return vaf;
     }
 }

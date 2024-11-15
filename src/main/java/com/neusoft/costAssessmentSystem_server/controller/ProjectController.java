@@ -163,4 +163,29 @@ public class ProjectController {
         }
         return response;
     }
+
+    @RequestMapping("/deleteById")
+    public Map<String, Object> deleteProjectById(@RequestBody Map<String, Object> request) {
+        // 注意只有在project的state为1时，企业管理员才能删除项目
+        Map<String, Object> response = new HashMap<>();
+        int projectId = (int) request.get("projectId");
+        Project project = projectBiz.getProjectById(projectId);
+        if (project != null) {
+            if (project.getState() != 1) {
+                response.put("isOk", false);
+                response.put("msg", "该项目已正式分配给评估师，不能删除");
+                return response;
+            }
+        }
+
+        boolean isOk = projectBiz.deleteById(projectId);
+        if (isOk) {
+            response.put("isOk", true);
+            response.put("msg", "删除成功");
+        } else {
+            response.put("isOk", false);
+            response.put("msg", "删除失败");
+        }
+        return response;
+    }
 }

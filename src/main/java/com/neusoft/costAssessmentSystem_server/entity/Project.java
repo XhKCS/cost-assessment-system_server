@@ -11,9 +11,9 @@ public class Project {
     //项目状态  1：待提交基本信息  2：功能点待评估  3：功能点评估完成，综合造价待评估  4：综合造价评估完成
     private int state; // 1 or 2 or 3 or 4
     private int ufp; // 未调整的功能点数，与子功能列表关联
-    private int fpAF; // 功能点数调整因子，内部具体参数在FpAFDetail类中
+    private int fpAf; // 功能点数调整因子，内部具体参数在fpAfDetail类中
     private int dfp; // 调整后的功能点数，就是后续综合造价评估所需的参数S
-    // 子功能列表和fpAFDetail需通过projectName在相应biz层获取
+    // 子功能列表和fpAfDetail需通过projectName在相应biz层获取
     // 以下是综合造价评估所需部分
     private double ae; //单位需转化为人月
     // ae的具体参数如SWF,RDF,PDR等，需要另一组另外建一个实体类存放，通过belongProjectId与Project关联
@@ -34,7 +34,7 @@ public class Project {
         this.functionDescription = functionDescription;
         this.state = 1; // 刚创建的项目status为1
         this.ufp = 0;
-        this.fpAF = 0;
+        this.fpAf = 0;
         this.dfp = 0;
         this.ae = 0;
         this.personMonthRate = 0;
@@ -99,20 +99,20 @@ public class Project {
 
     public void setUfp(int ufp) {
         this.ufp = ufp;
-        dfp = ufp * fpAF;
+        dfp = ufp * fpAf;
     }
 
-    public int getFpAF() {
-        return fpAF;
+    public int getfpAf() {
+        return fpAf;
     }
 
-    public void setFpAF(int fpAF) {
-        this.fpAF = fpAF;
-        dfp = ufp * fpAF;
+    public void setfpAf(int fpAf) {
+        this.fpAf = fpAf;
+        dfp = ufp * fpAf;
     }
 
     public int getDfp() {
-        dfp = ufp * fpAF;
+        dfp = ufp * fpAf;
         return dfp;
     }
 

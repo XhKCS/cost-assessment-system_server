@@ -8,7 +8,7 @@ import java.util.List;
 @Mapper
 public interface ProjectMapper {
     @Insert("insert into t_project values (0, #{projectName}, #{belongCompany}, #{evaluatorName}, #{functionDescription}," +
-            "#{state}, #{ufp}, #{fpAF}, #{dfp}, #{ae}, #{personMonthRate}, #{dnc}, #{rsk}, #{qualityFactor}, #{esdc}, #{createTime})")
+            "#{state}, #{ufp}, #{fpAf}, #{dfp}, #{ae}, #{personMonthRate}, #{dnc}, #{rsk}, #{qualityFactor}, #{esdc}, #{createTime})")
     int insertProject(Project project);
 
     @Select("select * from t_project")
@@ -35,7 +35,7 @@ public interface ProjectMapper {
     int updateBasicInfo(Project updatedProject);
 
     // 改变功能点评估相关属性
-    @Update("update t_project set ufp=#{ufp},fpAF=#{fpAF},dfp=#{dfp} where projectId=#{projectId}")
+    @Update("update t_project set ufp=#{ufp},fpAf=#{fpAf},dfp=#{dfp} where projectId=#{projectId}")
     int updateFpEvaluation(Project updatedProject);
 
     // 改变综合造价评估相关属性

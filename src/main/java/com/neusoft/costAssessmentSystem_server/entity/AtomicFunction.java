@@ -1,6 +1,6 @@
 package com.neusoft.costAssessmentSystem_server.entity;
 
-import com.neusoft.costAssessmentSystem_server.util.FpCalculateUtil;
+import com.neusoft.costAssessmentSystem_server.util.CalculateUtil;
 
 // 最小子功能
 public class AtomicFunction {
@@ -18,7 +18,7 @@ public class AtomicFunction {
         this.belongProjectId = belongProjectId;
         this.functionType = functionType;
         this.complexity = complexity;
-        this.fp = FpCalculateUtil.calculateFp(functionType, complexity);
+        this.fp = CalculateUtil.calculateFp(functionType, complexity);
     }
 
     public int getFunctionId() {
@@ -64,7 +64,7 @@ public class AtomicFunction {
     }
 
     public int getFp() {
-        fp = FpCalculateUtil.calculateFp(functionType, complexity);
+        fp = CalculateUtil.calculateFp(functionType, complexity);
         return fp;
     }
 
