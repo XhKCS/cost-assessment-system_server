@@ -28,7 +28,7 @@ public class FpAfController {
         int belongProjectId = (int) request.get("belongProjectId");
         int methodType = (int) request.get("methodType");
         String gscValues = (String) request.get("gscValues");
-        int sf = (int) request.get("sf");
+        double sf = (double) request.get("sf");
 
         Project belongProject = projectBiz.getProjectById(belongProjectId);
         if (belongProject == null) {
