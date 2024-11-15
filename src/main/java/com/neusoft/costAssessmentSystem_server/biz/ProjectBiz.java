@@ -1,6 +1,8 @@
 package com.neusoft.costAssessmentSystem_server.biz;
 
+import com.neusoft.costAssessmentSystem_server.entity.AtomicFunction;
 import com.neusoft.costAssessmentSystem_server.entity.Project;
+import com.neusoft.costAssessmentSystem_server.mapper.FunctionMapper;
 import com.neusoft.costAssessmentSystem_server.mapper.ProjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -10,61 +12,69 @@ import java.util.List;
 @Service
 public class ProjectBiz {
     @Autowired
-    private ProjectMapper mapper;
+    private ProjectMapper projectMapper;
 
-    public void setMapper(ProjectMapper mapper) {
-        this.mapper = mapper;
-    }
+    @Autowired
+    private FunctionMapper functionMapper;
+
 
     public boolean createProject(Project project) {
-        return mapper.insertProject(project) > 0;
+        return projectMapper.insertProject(project) > 0;
     }
 
     public Project getProjectById(int projectId) {
-        return mapper.selectProjectById(projectId);
+        return projectMapper.selectProjectById(projectId);
     }
 
     public Project getProjectByName(String projectName) {
-        return mapper.selectProjectByName(projectName);
+        return projectMapper.selectProjectByName(projectName);
     }
 
     public List<Project> getProjectsByCompany(String belongCompany) {
-        return mapper.selectProjectsByCompany(belongCompany);
+        return projectMapper.selectProjectsByCompany(belongCompany);
     }
 
     public List<Project> getProjectsByEvaluator(String evaluatorName) {
-        return mapper.selectProjectsByEvaluator(evaluatorName);
+        return projectMapper.selectProjectsByEvaluator(evaluatorName);
     }
 
     public List<Project> getAllProjects() {
-        return mapper.selectAllProjects();
+        return projectMapper.selectAllProjects();
     }
 
     public boolean deleteById(int projectId) {
-        return mapper.deleteById(projectId) > 0;
+        return projectMapper.deleteById(projectId) > 0;
     }
 
     public boolean updateBasicInfo(Project updatedProject) {
-        return mapper.updateBasicInfo(updatedProject) > 0;
+        return projectMapper.updateBasicInfo(updatedProject) > 0;
     }
 
     public boolean updateFpEvaluation(Project updatedProject) {
-        return mapper.updateFpEvaluation(updatedProject) > 0;
+        List<AtomicFunction> functionList = functionMapper.selectFunctionsByProjectId(updatedProject.getProjectId());
+        int ufp = 0;
+        for (AtomicFunction func : functionList) {
+            ufp += func.getFp();
+        }
+        updatedProject.setUfp(ufp);
+        // 获取该项目对应的fpAFDetail
+
+        return projectMapper.updateFpEvaluation(updatedProject) > 0;
     }
 
     public boolean updateComprehensiveCostEvaluation(Project updatedProject) {
-        return mapper.updateComprehensiveCostEvaluation(updatedProject) > 0;
+        return projectMapper.updateComprehensiveCostEvaluation(updatedProject) > 0;
     }
 
     public boolean commitBasicInfo(int projectId) {
-        return mapper.commitBasicInfo(projectId) > 0;
+        return projectMapper.commitBasicInfo(projectId) > 0;
     }
 
     public boolean commitFpEvaluation(int projectId) {
-        return mapper.commitFpEvaluation(projectId) > 0;
+        return projectMapper.commitFpEvaluation(projectId) > 0;
     }
 
     public boolean commitComprehensiveCostEvaluation(int projectId) {
-        return mapper.commitComprehensiveCostEvaluation(projectId) > 0;
+        return projectMapper.commitComprehensiveCostEvaluation(projectId) > 0;
     }
 }

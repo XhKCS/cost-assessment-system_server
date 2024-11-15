@@ -47,7 +47,7 @@ public class UserBiz {
         return mapper.selectAllUsers();
     }
 
-    public List<User> getEvaluatorsByCompany(String belongCompany) {
-        return mapper.selectEvaluatorsByCompany(belongCompany);
+    public List<User> getUsersByCompany(String belongCompany) {
+        return mapper.selectUsersByCompany(belongCompany);
     }
 }

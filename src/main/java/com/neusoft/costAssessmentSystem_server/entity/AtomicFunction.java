@@ -4,6 +4,7 @@ import com.neusoft.costAssessmentSystem_server.util.FpCalculateUtil;
 
 // 最小子功能
 public class AtomicFunction {
+    private int functionId; //自增
     private String functionName; //不能重名
     private int belongProjectId; //所属的项目的Id
     private String functionType; // ILF/EIF/EI/EO/EQ
@@ -18,6 +19,14 @@ public class AtomicFunction {
         this.functionType = functionType;
         this.complexity = complexity;
         this.fp = FpCalculateUtil.calculateFp(functionType, complexity);
+    }
+
+    public int getFunctionId() {
+        return functionId;
+    }
+
+    public void setFunctionId(int functionId) {
+        this.functionId = functionId;
     }
 
     public String getFunctionName() {

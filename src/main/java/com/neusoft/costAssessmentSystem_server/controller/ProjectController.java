@@ -1,7 +1,9 @@
 package com.neusoft.costAssessmentSystem_server.controller;
 
+import com.neusoft.costAssessmentSystem_server.biz.CompanyBiz;
 import com.neusoft.costAssessmentSystem_server.biz.ProjectBiz;
 import com.neusoft.costAssessmentSystem_server.biz.UserBiz;
+import com.neusoft.costAssessmentSystem_server.entity.Company;
 import com.neusoft.costAssessmentSystem_server.entity.Project;
 import com.neusoft.costAssessmentSystem_server.entity.User;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,14 +24,16 @@ public class ProjectController {
     @Autowired
     private UserBiz userBiz;
 
+    @Autowired
+    private CompanyBiz companyBiz;
+
     @RequestMapping("/create")
     public Map<String, Object> createProject(@RequestBody Map<String,String> request) {
         Map<String, Object> response = new HashMap<>();
         String projectName = (String) request.get("projectName");
-        String belongCompany = (String) request.get("belongCompany");
         String evaluatorName = (String) request.get("evaluatorName");
         String functionDescription = (String) request.get("functionDescription");
-        if (projectName.isEmpty() || belongCompany.isEmpty() || evaluatorName.isEmpty()
+        if (projectName.isEmpty() || evaluatorName.isEmpty()
          || functionDescription.isEmpty()) {
             response.put("isOk", false);
             response.put("msg", "不能存在空白输入");
@@ -47,6 +51,7 @@ public class ProjectController {
             response.put("msg", "不存在该名称的评估师");
             return response;
         }
+        String belongCompany = evaluator.getBelongCompany();
         Project newProject = new Project(projectName, belongCompany, evaluatorName, functionDescription);
         boolean isOk = projectBiz.createProject(newProject);
         if (isOk) {
@@ -114,7 +119,48 @@ public class ProjectController {
         return response;
     }
 
+    @RequestMapping("/updateBasicInfo")
+    public Map<String, Object> getProjectById(@RequestBody Project updatedProject) {
+        Map<String, Object> response = new HashMap<>();
+        if (updatedProject.getProjectName().isEmpty() || updatedProject.getEvaluatorName().isEmpty()
+                || updatedProject.getFunctionDescription().isEmpty()) {
+            response.put("isOk", false);
+            response.put("msg", "不能更改为空白输入");
+            return response;
+        }
+        Project checkProject = projectBiz.getProjectByName(updatedProject.getProjectName());
+        if (checkProject != null && checkProject.getProjectId()!=updatedProject.getProjectId()) {
+            response.put("isOk", false);
+            response.put("msg", "该项目名称已存在，修改失败");
+            return response;
+        }
+        boolean isOk = projectBiz.updateBasicInfo(updatedProject);
+        if (isOk) {
+            response.put("isOk", true);
+            response.put("msg", "修改成功");
+        } else {
+            response.put("isOk", false);
+            response.put("msg", "修改失败");
+        }
+        return response;
+    }
 
-
-
+    @RequestMapping("/commitBasicInfo")
+    public Map<String, Object> commitBasicInfo(@RequestBody Project committedProject) {
+        Map<String, Object> response = new HashMap<>();
+        if (committedProject.getState() != 1) {
+            response.put("isOk", false);
+            response.put("msg", "该项目不能重复提交基本信息");
+            return response;
+        }
+        boolean isOk = projectBiz.commitBasicInfo(committedProject.getProjectId());
+        if (isOk) {
+            response.put("isOk", true);
+            response.put("msg", "修改成功");
+        } else {
+            response.put("isOk", false);
+            response.put("msg", "修改失败");
+        }
+        return response;
+    }
 }

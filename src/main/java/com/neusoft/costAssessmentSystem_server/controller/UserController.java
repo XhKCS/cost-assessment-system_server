@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -54,7 +55,7 @@ public class UserController {
     }
 
     @RequestMapping("/register")
-    public Map register(@RequestBody Map<String,Object> request ,HttpServletRequest httpServletRequest) {
+    public Map register(@RequestBody Map<String,Object> request, HttpServletRequest httpServletRequest) {
         System.out.println("处理用户注册-----");
         Map<String, Object> response = new HashMap<>();
         String userName = (String) request.get("userName");
@@ -148,6 +149,30 @@ public class UserController {
         } else {
             response.put("isOk", false);
             response.put("msg", "更新失败");
+        }
+        return response;
+    }
+
+    @RequestMapping("/listAll")
+    public Map<String, Object> listAllUsers() {
+        Map<String,Object> response = new HashMap<>();
+        List<User> userList = userBiz.getAllUsers();
+        response.put("userList", userList);
+        response.put("msg", "查询成功");
+        return response;
+    }
+
+    @RequestMapping("/listByCompany")
+    public Map<String, Object> listUsersByCompany(@RequestBody Map<String,Object> request) {
+        Map<String,Object> response = new HashMap<>();
+        String belongCompany = (String) request.get("belongCompany");
+        List<User> userList = userBiz.getUsersByCompany(belongCompany);
+        if (userList != null && !userList.isEmpty()) {
+            response.put("userList", userList);
+            response.put("msg", "查询成功");
+        } else {
+            response.put("userList", null);
+            response.put("msg", "查询失败");
         }
         return response;
     }
