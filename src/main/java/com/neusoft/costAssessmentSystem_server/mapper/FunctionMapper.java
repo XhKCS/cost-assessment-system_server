@@ -7,7 +7,7 @@ import java.util.List;
 
 @Mapper
 public interface FunctionMapper {
-    @Insert("insert into t_function values (#{functionName}, #{belongProjectId}, #{functionType}, " +
+    @Insert("insert into t_function values (0, #{functionName}, #{belongProjectId}, #{functionType}, " +
             "#{complexity}, #{fp});")
     int insertFunction(AtomicFunction atomicFunction);
 

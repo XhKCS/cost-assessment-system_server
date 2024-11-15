@@ -7,7 +7,7 @@ import java.util.List;
 
 @Mapper
 public interface ProjectMapper {
-    @Insert("insert into t_project values (#{projectName}, #{belongCompany}, #{evaluatorName}, #{functionDescription}," +
+    @Insert("insert into t_project values (0, #{projectName}, #{belongCompany}, #{evaluatorName}, #{functionDescription}," +
             "#{state}, #{ufp}, #{fpAF}, #{dfp}, #{ae}, #{personMonthRate}, #{dnc}, #{rsk}, #{qualityFactor}, #{esdc}, #{createTime})")
     int insertProject(Project project);
 

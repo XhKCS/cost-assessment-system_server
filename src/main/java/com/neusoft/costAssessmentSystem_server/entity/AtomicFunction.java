@@ -51,7 +51,7 @@ public class AtomicFunction {
 
     public void setFunctionType(String functionType) {
         this.functionType = functionType;
-        fp = FpCalculateUtil.calculateFp(functionType, complexity);
+//        fp = FpCalculateUtil.calculateFp(functionType, complexity);
     }
 
     public String getComplexity() {
@@ -60,7 +60,7 @@ public class AtomicFunction {
 
     public void setComplexity(String complexity) {
         this.complexity = complexity;
-        fp = FpCalculateUtil.calculateFp(functionType, complexity);
+//        fp = FpCalculateUtil.calculateFp(functionType, complexity);
     }
 
     public int getFp() {

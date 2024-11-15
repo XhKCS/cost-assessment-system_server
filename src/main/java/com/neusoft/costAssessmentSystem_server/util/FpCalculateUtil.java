@@ -4,6 +4,12 @@ public class FpCalculateUtil {
 
     public static int calculateFp(String functionType, String complexity) {
         int result = -1;
+        if (functionType==null || complexity==null
+                || functionType.isEmpty() || complexity.isEmpty()) {
+            System.out.println("functionType: "+functionType);
+            System.out.println("complexity: "+complexity);
+            return -1;
+        }
         switch (functionType) {
             case "ILF" :
                 if (complexity.equals("低")) {

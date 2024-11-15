@@ -29,6 +29,8 @@ public class FunctionController {
         int belongProjectId = (int) request.get("belongProjectId");
         String functionType = (String) request.get("functionType");
         String complexity = (String) request.get("complexity");
+//        System.out.println(request.toString());
+//        System.out.println(complexity);
 
         if (functionName.isEmpty() || functionType.isEmpty() || complexity.isEmpty()) {
             response.put("isOk", false);
@@ -40,6 +42,13 @@ public class FunctionController {
         if (belongProject == null) {
             response.put("isOk", false);
             response.put("msg", "传入的projectId不存在");
+            return response;
+        }
+        // 记得判断重名
+        AtomicFunction checkFunction = functionBiz.getFunctionByName(functionName);
+        if (checkFunction != null) {
+            response.put("isOk", false);
+            response.put("msg", "该项目名已存在，请更换项目名称");
             return response;
         }
         AtomicFunction newFunction = new AtomicFunction(functionName, belongProjectId, functionType, complexity);
