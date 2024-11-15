@@ -1,7 +1,9 @@
 package com.neusoft.costAssessmentSystem_server.biz;
 
 import com.neusoft.costAssessmentSystem_server.entity.AtomicFunction;
+import com.neusoft.costAssessmentSystem_server.entity.FpAfDetail;
 import com.neusoft.costAssessmentSystem_server.entity.Project;
+import com.neusoft.costAssessmentSystem_server.mapper.FpAfMapper;
 import com.neusoft.costAssessmentSystem_server.mapper.FunctionMapper;
 import com.neusoft.costAssessmentSystem_server.mapper.ProjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +18,9 @@ public class ProjectBiz {
 
     @Autowired
     private FunctionMapper functionMapper;
+
+    @Autowired
+    private FpAfMapper fpAfMapper;
 
 
     public boolean createProject(Project project) {
@@ -58,7 +63,12 @@ public class ProjectBiz {
         }
         updatedProject.setUfp(ufp);
         // 获取该项目对应的fpAfDetail
-
+        FpAfDetail fpAfDetail = fpAfMapper.selectFpAfByProjectId(updatedProject.getProjectId());
+        if (fpAfDetail.getMethodType() == 1) {
+            updatedProject.setFpAf(fpAfDetail.getVaf());
+        } else {
+            updatedProject.setFpAf(fpAfDetail.getSf());
+        }
         return projectMapper.updateFpEvaluation(updatedProject) > 0;
     }
 

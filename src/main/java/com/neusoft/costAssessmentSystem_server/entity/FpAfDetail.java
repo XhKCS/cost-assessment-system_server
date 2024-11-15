@@ -44,6 +44,7 @@ public class FpAfDetail {
     }
 
     public double getVaf() {
+        this.vaf = CalculateUtil.calculateVaf(gscValues);
         return vaf;
     }
 

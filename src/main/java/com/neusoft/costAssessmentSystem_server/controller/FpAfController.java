@@ -43,6 +43,8 @@ public class FpAfController {
             FpAfDetail newFpAF = new FpAfDetail(belongProjectId, methodType, gscValues, sf);
             boolean isOk = fpAFBiz.addFpAF(newFpAF);
             if (isOk) {
+                //更新所属项目的功能点评估
+                projectBiz.updateFpEvaluation(belongProject);
                 response.put("isOk", true);
                 response.put("msg", "添加成功");
             } else {
@@ -55,6 +57,8 @@ public class FpAfController {
             FpAfDetail updatedFpAF = new FpAfDetail(belongProjectId, methodType, gscValues, sf);
             boolean isOk = fpAFBiz.updateFpAF(updatedFpAF);
             if (isOk) {
+                //更新所属项目的功能点评估
+                projectBiz.updateFpEvaluation(belongProject);
                 response.put("isOk", true);
                 response.put("msg", "更新成功");
             } else {
