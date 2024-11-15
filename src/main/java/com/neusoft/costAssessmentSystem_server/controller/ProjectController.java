@@ -146,8 +146,10 @@ public class ProjectController {
     }
 
     @RequestMapping("/commitBasicInfo")
-    public Map<String, Object> commitBasicInfo(@RequestBody Project committedProject) {
+    public Map<String, Object> commitBasicInfo(@RequestBody Map<String, Object> request) {
         Map<String, Object> response = new HashMap<>();
+        int projectId = (int) request.get("projectId");
+        Project committedProject = projectBiz.getProjectById(projectId);
         if (committedProject.getState() != 1) {
             response.put("isOk", false);
             response.put("msg", "该项目不能重复提交基本信息");
@@ -156,10 +158,31 @@ public class ProjectController {
         boolean isOk = projectBiz.commitBasicInfo(committedProject.getProjectId());
         if (isOk) {
             response.put("isOk", true);
-            response.put("msg", "修改成功");
+            response.put("msg", "项目基本信息提交成功");
         } else {
             response.put("isOk", false);
-            response.put("msg", "修改失败");
+            response.put("msg", "项目基本信息提交失败");
+        }
+        return response;
+    }
+
+    @RequestMapping("/commitFpEvaluation")
+    public Map<String, Object> commitFpEvaluation(@RequestBody Map<String, Object> request) {
+        Map<String, Object> response = new HashMap<>();
+        int projectId = (int) request.get("projectId");
+        Project committedProject = projectBiz.getProjectById(projectId);
+        if (committedProject.getState() != 2) {
+            response.put("isOk", false);
+            response.put("msg", "该项目暂未提交基本信息，或已提交功能点评估");
+            return response;
+        }
+        boolean isOk = projectBiz.commitFpEvaluation(committedProject.getProjectId());
+        if (isOk) {
+            response.put("isOk", true);
+            response.put("msg", "项目功能点评估提交成功");
+        } else {
+            response.put("isOk", false);
+            response.put("msg", "项目功能点评估提交失败");
         }
         return response;
     }
