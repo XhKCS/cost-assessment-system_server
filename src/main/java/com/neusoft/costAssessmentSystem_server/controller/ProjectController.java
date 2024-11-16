@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -167,7 +169,7 @@ public class ProjectController {
     }
 
     @RequestMapping("/commitFpEvaluation")
-    public Map<String, Object> commitFpEvaluation(@RequestBody Map<String, Object> request) {
+    public Map<String, Object> commitFpEvaluation(@RequestBody Map<String, Object> request, HttpServletRequest httpServletRequest) {
         Map<String, Object> response = new HashMap<>();
         int projectId = (int) request.get("projectId");
         Project committedProject = projectBiz.getProjectById(projectId);
@@ -183,6 +185,22 @@ public class ProjectController {
         } else {
             response.put("isOk", false);
             response.put("msg", "项目功能点评估提交失败");
+        }
+        committedProject = projectBiz.getProjectById(committedProject.getProjectId());
+        httpServletRequest.getSession().setAttribute("project", committedProject);
+        return response;
+    }
+
+    // 评估师从session中获取当前正在评估的项目
+    @RequestMapping("/load")
+    public Map<String, Object> deleteProjectById(HttpServletRequest httpServletRequest) {
+        Map<String, Object> response = new HashMap<>();
+        HttpSession session = httpServletRequest.getSession();
+        if (session.getAttribute("project") != null) {
+            Project project = (Project) session.getAttribute("project");
+            response.put("project", project);
+        } else {
+            response.put("project", null);
         }
         return response;
     }

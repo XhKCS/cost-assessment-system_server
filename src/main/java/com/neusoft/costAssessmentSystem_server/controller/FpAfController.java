@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -23,7 +24,7 @@ public class FpAfController {
 
     // 由于与Project是一对一关系，所以插入和更新可以用同一个函数
     @RequestMapping("/createOrUpdate")
-    public Map<String, Object> createOrUpdate(@RequestBody Map<String,Object> request) {
+    public Map<String, Object> createOrUpdate(@RequestBody Map<String,Object> request, HttpServletRequest httpServletRequest) {
         Map<String, Object> response = new HashMap<>();
         int belongProjectId = (int) request.get("belongProjectId");
         int methodType = (int) request.get("methodType");
@@ -66,6 +67,8 @@ public class FpAfController {
                 response.put("msg", "更新失败");
             }
         }
+
+        httpServletRequest.getSession().setAttribute("project", projectBiz.getProjectById(belongProjectId));
         return response;
     }
 

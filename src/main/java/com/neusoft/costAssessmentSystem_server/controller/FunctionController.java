@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,7 +24,7 @@ public class FunctionController {
     private ProjectBiz projectBiz;
 
     @RequestMapping("/add")
-    public Map<String, Object> addFunction(@RequestBody Map<String,Object> request) {
+    public Map<String, Object> addFunction(@RequestBody Map<String,Object> request, HttpServletRequest httpServletRequest) {
         Map<String, Object> response = new HashMap<>();
         String functionName = (String) request.get("functionName");
         int belongProjectId = (int) request.get("belongProjectId");
@@ -62,6 +63,8 @@ public class FunctionController {
             response.put("isOk", false);
             response.put("msg", "功能添加失败");
         }
+
+        httpServletRequest.getSession().setAttribute("project", projectBiz.getProjectById(belongProjectId));
 
         return response;
     }
@@ -154,7 +157,7 @@ public class FunctionController {
     }
 
     @RequestMapping("/update")
-    public Map<String, Object> updateFunctions(@RequestBody AtomicFunction updatedFunction) {
+    public Map<String, Object> updateFunctions(@RequestBody AtomicFunction updatedFunction, HttpServletRequest httpServletRequest) {
         Map<String, Object> response = new HashMap<>();
         Project belongProject = projectBiz.getProjectById(updatedFunction.getBelongProjectId());
         boolean isOk = functionBiz.updateFunction(updatedFunction);
@@ -167,6 +170,8 @@ public class FunctionController {
             response.put("isOk", false);
             response.put("msg", "更新失败");
         }
+
+        httpServletRequest.getSession().setAttribute("project", projectBiz.getProjectById(updatedFunction.getBelongProjectId()));
         return response;
     }
 
