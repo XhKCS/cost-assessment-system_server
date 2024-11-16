@@ -76,7 +76,7 @@ public class CalculateUtil {
             sum_di += (int)(gscValues.charAt(i) - '0');
         }
         double vaf = sum_di * 0.01 + 0.65;
-        System.out.println("vaf = "+vaf);
+//        System.out.println("vaf = "+vaf);
         return vaf;
     }
 }

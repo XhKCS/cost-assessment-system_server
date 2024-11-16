@@ -46,6 +46,11 @@ public class FunctionController {
             response.put("msg", "传入的projectId不存在");
             return response;
         }
+        if (belongProject.getState() == 4) {
+            response.put("isOk", false);
+            response.put("msg", "该项目已不能修改功能点评估");
+            return response;
+        }
         // 记得判断重名
         AtomicFunction checkFunction = functionBiz.getFunctionByName(functionName);
         if (checkFunction != null) {
@@ -119,6 +124,11 @@ public class FunctionController {
     public Map<String, Object> deleteFunctionById(@RequestBody AtomicFunction atomicFunction) {
         Map<String, Object> response = new HashMap<>();
         Project belongProject = projectBiz.getProjectById(atomicFunction.getBelongProjectId());
+        if (belongProject.getState() == 4) {
+            response.put("isOk", false);
+            response.put("msg", "该项目已不能修改功能点评估");
+            return response;
+        }
         boolean isOk = functionBiz.deleteFunctionById(atomicFunction.getFunctionId());
         if (isOk) {
             //更新所属项目的功能点评估
@@ -138,12 +148,16 @@ public class FunctionController {
     public Map<String, Object> batchDeleteFunctions(@RequestBody List<AtomicFunction> functionList) throws Exception {
         // 注意，只有同一个项目中的功能点才能批量删除
         Map<String, Object> response = new HashMap<>();
-        System.out.println(functionList.getClass());
-        System.out.println(functionList.get(0).getClass());
+//        System.out.println(functionList.getClass());
+//        System.out.println(functionList.get(0).getClass());
         int failCount = 0;
         Project belongProject = projectBiz.getProjectById(functionList.get(0).getBelongProjectId());
+        if (belongProject.getState() == 4) {
+            response.put("isOk", false);
+            response.put("msg", "该项目已不能修改功能点评估");
+            return response;
+        }
         for (AtomicFunction func : functionList) {
-//            AtomicFunction func = (AtomicFunction) object;
             boolean isOk = functionBiz.deleteFunctionById(func.getFunctionId());
             if (!isOk) {
                 failCount++;
@@ -165,6 +179,11 @@ public class FunctionController {
     public Map<String, Object> updateFunctions(@RequestBody AtomicFunction updatedFunction, HttpServletRequest httpServletRequest) {
         Map<String, Object> response = new HashMap<>();
         Project belongProject = projectBiz.getProjectById(updatedFunction.getBelongProjectId());
+        if (belongProject.getState() == 4) {
+            response.put("isOk", false);
+            response.put("msg", "该项目已不能修改功能点评估");
+            return response;
+        }
         boolean isOk = functionBiz.updateFunction(updatedFunction);
         if (isOk) {
             //更新所属项目的功能点评估

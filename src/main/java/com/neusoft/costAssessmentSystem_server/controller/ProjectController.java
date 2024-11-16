@@ -130,6 +130,11 @@ public class ProjectController {
             response.put("msg", "不能更改为空白输入");
             return response;
         }
+        if (updatedProject.getState() != 1) {
+            response.put("isOk", false);
+            response.put("msg", "该项目已正式分配给评估师，不能再修改基本信息");
+            return response;
+        }
         Project checkProject = projectBiz.getProjectByName(updatedProject.getProjectName());
         if (checkProject != null && checkProject.getProjectId()!=updatedProject.getProjectId()) {
             response.put("isOk", false);

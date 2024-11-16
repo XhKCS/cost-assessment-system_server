@@ -28,13 +28,18 @@ public class FpAfController {
         Map<String, Object> response = new HashMap<>();
         int belongProjectId = (int) request.get("belongProjectId");
         int methodType = (int) request.get("methodType");
-        String gscValues = (String) request.get("gscValues");
+        String gscValues = (String) request.get("gscValues"); //GSC权值，14个数字拼接成的长度为14的字符串
         double sf = (double) request.get("sf");
 
         Project belongProject = projectBiz.getProjectById(belongProjectId);
         if (belongProject == null) {
             response.put("isOk", false);
             response.put("msg", "不存在该projectId的项目");
+            return response;
+        }
+        if (belongProject.getState() == 4) {
+            response.put("isOk", false);
+            response.put("msg", "该项目已不能修改功能点评估");
             return response;
         }
 
