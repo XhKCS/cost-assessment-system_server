@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
+import java.io.Console;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -131,14 +132,18 @@ public class FunctionController {
         return response;
     }
 
+
+    // 注意参数直接传List<AtomicFunction>
     @RequestMapping("/batchDelete")
-    public Map<String, Object> batchDeleteFunctions(@RequestBody Map<String,Object> request) {
+    public Map<String, Object> batchDeleteFunctions(@RequestBody List<AtomicFunction> functionList) throws Exception {
         // 注意，只有同一个项目中的功能点才能批量删除
         Map<String, Object> response = new HashMap<>();
-        List<AtomicFunction> functionList = (List<AtomicFunction>) request.get("functionList");
+        System.out.println(functionList.getClass());
+        System.out.println(functionList.get(0).getClass());
         int failCount = 0;
         Project belongProject = projectBiz.getProjectById(functionList.get(0).getBelongProjectId());
         for (AtomicFunction func : functionList) {
+//            AtomicFunction func = (AtomicFunction) object;
             boolean isOk = functionBiz.deleteFunctionById(func.getFunctionId());
             if (!isOk) {
                 failCount++;
