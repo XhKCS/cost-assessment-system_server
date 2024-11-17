@@ -27,6 +27,7 @@ public class FunctionController {
     @RequestMapping("/add")
     public Map<String, Object> addFunction(@RequestBody Map<String,Object> request, HttpServletRequest httpServletRequest) {
         Map<String, Object> response = new HashMap<>();
+        System.out.println(request);
         String functionName = (String) request.get("functionName");
         int belongProjectId = (int) request.get("belongProjectId");
         String functionType = (String) request.get("functionType");
@@ -52,7 +53,7 @@ public class FunctionController {
             return response;
         }
         // 记得判断重名
-        AtomicFunction checkFunction = functionBiz.getFunctionByName(functionName);
+        AtomicFunction checkFunction = functionBiz.getFunctionByName(functionName, belongProjectId);
         if (checkFunction != null) {
             response.put("isOk", false);
             response.put("msg", "该项目名已存在，请更换项目名称");
@@ -109,7 +110,8 @@ public class FunctionController {
     public Map<String, Object> getFunctionByName(@RequestBody Map<String,Object> request, HttpServletRequest httpServletRequest) {
         Map<String, Object> response = new HashMap<>();
         String functionName = (String) request.get("functionName");
-        AtomicFunction function = functionBiz.getFunctionByName(functionName);
+        int projectId = (int) request.get("projectId");
+        AtomicFunction function = functionBiz.getFunctionByName(functionName, projectId);
         if (function != null) {
             response.put("function", function);
             response.put("msg", "查询成功");
@@ -188,7 +190,7 @@ public class FunctionController {
             response.put("msg", "该项目已不能修改功能点评估");
             return response;
         }
-        AtomicFunction checkFunction = functionBiz.getFunctionByName(updatedFunction.getFunctionName());
+        AtomicFunction checkFunction = functionBiz.getFunctionByName(updatedFunction.getFunctionName(), updatedFunction.getBelongProjectId());
         if (checkFunction != null) {
             response.put("isOk", false);
             response.put("msg", "该功能名称已存在，更新失败");

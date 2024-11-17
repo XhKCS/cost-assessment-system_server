@@ -17,7 +17,7 @@ public interface ProjectMapper {
     @Select("select * from t_project where belongCompany=#{belongCompany}")
     List<Project> selectProjectsByCompany(String belongCompany);
 
-    @Select("select * from t_project where evaluatorName=#{evaluatorName}")
+    @Select("select * from t_project where evaluatorName=#{evaluatorName} and state!=1")
     List<Project> selectProjectsByEvaluator(String evaluatorName);
 
     @Select("select * from t_project where projectName=#{projectName}")

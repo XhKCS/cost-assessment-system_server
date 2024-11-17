@@ -203,6 +203,10 @@ public class ProjectController {
         int projectId = (int) request.get("projectId");
         Project project = projectBiz.getProjectById(projectId);
         httpServletRequest.getSession().setAttribute("project", project);
+        HttpSession session = httpServletRequest.getSession();
+        System.out.println(session.getId());
+        System.out.println("保存成功！！");
+        System.out.println(session.getAttribute("project"));
         response.put("isOk", true);
         return response;
     }
@@ -212,6 +216,8 @@ public class ProjectController {
     public Map<String, Object> loadProject(HttpServletRequest httpServletRequest) {
         Map<String, Object> response = new HashMap<>();
         HttpSession session = httpServletRequest.getSession();
+        System.out.println(session.getId());
+        System.out.println(session.getAttribute("project"));
         if (session.getAttribute("project") != null) {
             Project project = (Project) session.getAttribute("project");
             response.put("project", project);

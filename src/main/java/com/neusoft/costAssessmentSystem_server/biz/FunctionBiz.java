@@ -29,8 +29,8 @@ public class FunctionBiz {
         return mapper.selectFunctionById(functionId);
     }
 
-    public AtomicFunction getFunctionByName(String functionName) {
-        return mapper.selectFunctionByName(functionName);
+    public AtomicFunction getFunctionByName(String functionName, int projectId) {
+        return mapper.selectFunctionByName(functionName, projectId);
     }
 
     public boolean deleteFunctionById(int functionId) {

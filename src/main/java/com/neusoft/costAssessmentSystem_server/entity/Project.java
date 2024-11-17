@@ -45,6 +45,28 @@ public class Project {
         this.createTime = DateUtil.getCurrentTimeStr();
     }
 
+    @Override
+    public String toString() {
+        return "Project{" +
+                "projectId=" + projectId +
+                ", projectName='" + projectName + '\'' +
+                ", belongCompany='" + belongCompany + '\'' +
+                ", evaluatorName='" + evaluatorName + '\'' +
+                ", functionDescription='" + functionDescription + '\'' +
+                ", state=" + state +
+                ", ufp=" + ufp +
+                ", fpAf=" + fpAf +
+                ", dfp=" + dfp +
+                ", ae=" + ae +
+                ", personMonthRate=" + personMonthRate +
+                ", dnc=" + dnc +
+                ", rsk=" + rsk +
+                ", qualityFactor=" + qualityFactor +
+                ", esdc=" + esdc +
+                ", createTime='" + createTime + '\'' +
+                '}';
+    }
+
     public int getProjectId() {
         return projectId;
     }

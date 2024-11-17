@@ -5,7 +5,7 @@ import com.neusoft.costAssessmentSystem_server.util.CalculateUtil;
 // 最小子功能
 public class AtomicFunction {
     private int functionId; //自增
-    private String functionName; //不能重名
+    private String functionName; //同一项目内的功能不能重名
     private int belongProjectId; //所属的项目的Id
     private String functionType; // ILF/EIF/EI/EO/EQ
     private String complexity; // 低/中/高

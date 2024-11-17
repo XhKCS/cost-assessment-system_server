@@ -64,10 +64,12 @@ public class ProjectBiz {
         updatedProject.setUfp(ufp);
         // 获取该项目对应的fpAfDetail
         FpAfDetail fpAfDetail = fpAfMapper.selectFpAfByProjectId(updatedProject.getProjectId());
-        if (fpAfDetail.getMethodType() == 1) {
-            updatedProject.setFpAf(fpAfDetail.getVaf());
-        } else {
-            updatedProject.setFpAf(fpAfDetail.getSf());
+        if (fpAfDetail != null) {
+            if (fpAfDetail.getMethodType() == 1) {
+                updatedProject.setFpAf(fpAfDetail.getVaf());
+            } else {
+                updatedProject.setFpAf(fpAfDetail.getSf());
+            }
         }
         return projectMapper.updateFpEvaluation(updatedProject) > 0;
     }

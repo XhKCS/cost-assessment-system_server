@@ -14,8 +14,9 @@ public interface FunctionMapper {
     @Select("select * from t_function where belongProjectId=#{projectId};")
     List<AtomicFunction> selectFunctionsByProjectId(int projectId);
 
-    @Select("select * from t_function where functionName=#{functionName};")
-    AtomicFunction selectFunctionByName(String functionName);
+    @Select("select * from t_function where functionName=#{functionName} and belongProjectId=#{projectId}")
+    AtomicFunction selectFunctionByName(@Param("functionName")String functionName, @Param("projectId")int projectId);
+    // 当有多个参数时，必须用@Param注解，否则不能识别
 
     @Select("select * from t_function where functionId=#{functionId};")
     AtomicFunction selectFunctionById(int functionId);
