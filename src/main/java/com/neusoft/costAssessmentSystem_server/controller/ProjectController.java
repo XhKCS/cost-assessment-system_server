@@ -122,7 +122,7 @@ public class ProjectController {
     }
 
     @RequestMapping("/updateBasicInfo")
-    public Map<String, Object> getProjectById(@RequestBody Project updatedProject) {
+    public Map<String, Object> updateBasicInfo(@RequestBody Project updatedProject) {
         Map<String, Object> response = new HashMap<>();
         if (updatedProject.getProjectName().isEmpty() || updatedProject.getEvaluatorName().isEmpty()
                 || updatedProject.getFunctionDescription().isEmpty()) {
@@ -196,9 +196,20 @@ public class ProjectController {
         return response;
     }
 
+    // 评估师选中某一个待评估的项目后，需要先在session中保存该项目，在跳转至功能点评估页面，在功能点评估页正确地获取当前项目
+    @RequestMapping("/saveSession")
+    public Map<String, Object> saveCurrentProject(@RequestBody Map<String, Object> request, HttpServletRequest httpServletRequest) {
+        Map<String, Object> response = new HashMap<>();
+        int projectId = (int) request.get("projectId");
+        Project project = projectBiz.getProjectById(projectId);
+        httpServletRequest.getSession().setAttribute("project", project);
+        response.put("isOk", true);
+        return response;
+    }
+
     // 评估师从session中获取当前正在评估的项目
     @RequestMapping("/load")
-    public Map<String, Object> deleteProjectById(HttpServletRequest httpServletRequest) {
+    public Map<String, Object> loadProject(HttpServletRequest httpServletRequest) {
         Map<String, Object> response = new HashMap<>();
         HttpSession session = httpServletRequest.getSession();
         if (session.getAttribute("project") != null) {

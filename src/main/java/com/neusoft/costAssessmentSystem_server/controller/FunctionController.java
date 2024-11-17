@@ -106,7 +106,7 @@ public class FunctionController {
     }
 
     @RequestMapping("/getByName")
-    public Map<String, Object> getFunctionByName(@RequestBody Map<String,Object> request) {
+    public Map<String, Object> getFunctionByName(@RequestBody Map<String,Object> request, HttpServletRequest httpServletRequest) {
         Map<String, Object> response = new HashMap<>();
         String functionName = (String) request.get("functionName");
         AtomicFunction function = functionBiz.getFunctionByName(functionName);
@@ -121,7 +121,7 @@ public class FunctionController {
     }
 
     @RequestMapping("/delete")
-    public Map<String, Object> deleteFunctionById(@RequestBody AtomicFunction atomicFunction) {
+    public Map<String, Object> deleteFunctionById(@RequestBody AtomicFunction atomicFunction, HttpServletRequest httpServletRequest) {
         Map<String, Object> response = new HashMap<>();
         Project belongProject = projectBiz.getProjectById(atomicFunction.getBelongProjectId());
         if (belongProject.getState() == 4) {
@@ -139,13 +139,15 @@ public class FunctionController {
             response.put("isOk", false);
             response.put("msg", "删除失败");
         }
+
+        httpServletRequest.getSession().setAttribute("project", belongProject);
         return response;
     }
 
 
     // 注意参数直接传List<AtomicFunction>
     @RequestMapping("/batchDelete")
-    public Map<String, Object> batchDeleteFunctions(@RequestBody List<AtomicFunction> functionList) throws Exception {
+    public Map<String, Object> batchDeleteFunctions(@RequestBody List<AtomicFunction> functionList, HttpServletRequest httpServletRequest) throws Exception {
         // 注意，只有同一个项目中的功能点才能批量删除
         Map<String, Object> response = new HashMap<>();
 //        System.out.println(functionList.getClass());
@@ -172,6 +174,8 @@ public class FunctionController {
             response.put("failCount", 0);
             response.put("msg", "全部删除成功");
         }
+
+        httpServletRequest.getSession().setAttribute("project", belongProject);
         return response;
     }
 
