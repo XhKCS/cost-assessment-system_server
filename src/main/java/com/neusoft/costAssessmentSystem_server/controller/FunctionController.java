@@ -184,6 +184,12 @@ public class FunctionController {
             response.put("msg", "该项目已不能修改功能点评估");
             return response;
         }
+        AtomicFunction checkFunction = functionBiz.getFunctionByName(updatedFunction.getFunctionName());
+        if (checkFunction != null) {
+            response.put("isOk", false);
+            response.put("msg", "该功能名称已存在，更新失败");
+            return response;
+        }
         boolean isOk = functionBiz.updateFunction(updatedFunction);
         if (isOk) {
             //更新所属项目的功能点评估

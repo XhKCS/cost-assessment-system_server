@@ -64,6 +64,7 @@ public class UserController {
         String password = (String) request.get("password");
         String phoneNumber=(String) request.get("phoneNumber");
         String email = (String) request.get("email");
+        String imgUrl = (String) request.get("imgUrl");
         if (userName.isEmpty() || belongCompany.isEmpty() || password.isEmpty()
          || phoneNumber.isEmpty() || email.isEmpty()) {
             response.put("isOk", false);
@@ -89,7 +90,7 @@ public class UserController {
             Company newCompany = new Company(belongCompany, userName);
             boolean isOk1 = companyBiz.addCompany(newCompany);
             if (isOk1) {
-                User newUser= new User(userName, phoneNumber, email, password, userType, belongCompany);
+                User newUser= new User(userName, phoneNumber, email, password, userType, belongCompany, imgUrl);
                 boolean isOk2 = userBiz.addUser(newUser);
                 if (isOk2) {
                     response.put("isOk", true);
@@ -104,7 +105,7 @@ public class UserController {
                 response.put("msg", "该企业名称不存在");
                 return response;
             }
-            User newUser= new User(userName, phoneNumber, email, password, userType, belongCompany);
+            User newUser= new User(userName, phoneNumber, email, password, userType, belongCompany, imgUrl);
             boolean isOk = userBiz.addUser(newUser);
             if (isOk) {
                 response.put("isOk", true);

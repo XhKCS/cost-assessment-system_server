@@ -10,28 +10,31 @@ public class User {
     private int userType; // 1：企业管理员（可以创建项目并分配给本企业的评估师进行评估）  2：评估师
     private String belongCompany; //所属企业
     private String createTime; //创建时间，后端自动生成
+    private String imgUrl; //头像图片Url
 
     public User() {}
 
-    public User(String userName, String phoneNumber, String email, String password, int userType, String belongCompany) {
+    public User(String userName, String phoneNumber, String email, String password, int userType, String belongCompany, String imgUrl) {
         this.userName = userName;
         this.phoneNumber = phoneNumber;
         this.email = email;
         this.password = password;
         this.userType = userType;
         this.belongCompany = belongCompany;
+        this.imgUrl = imgUrl;
         this.createTime = DateUtil.getCurrentTimeStr();
     }
 
-    public User(String userName, String phoneNumber, String password, int userType, String belongCompany) {
-        this.userName = userName;
-        this.phoneNumber = phoneNumber;
-        this.email = "";
-        this.password = password;
-        this.userType = userType;
-        this.belongCompany = belongCompany;
-        this.createTime = DateUtil.getCurrentTimeStr();
-    }
+//    public User(String userName, String phoneNumber, String password, int userType, String belongCompany, String imgUrl) {
+//        this.userName = userName;
+//        this.phoneNumber = phoneNumber;
+//        this.email = "";
+//        this.password = password;
+//        this.userType = userType;
+//        this.belongCompany = belongCompany;
+//        this.imgUrl = imgUrl;
+//        this.createTime = DateUtil.getCurrentTimeStr();
+//    }
 
     public String getUserName() {
         return userName;
@@ -87,5 +90,13 @@ public class User {
 
     public void setCreateTime(String createTime) {
         this.createTime = createTime;
+    }
+
+    public String getImgUrl() {
+        return imgUrl;
+    }
+
+    public void setImgUrl(String imgUrl) {
+        this.imgUrl = imgUrl;
     }
 }
