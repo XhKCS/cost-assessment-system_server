@@ -66,6 +66,8 @@ public class CalculateUtil {
                     result = 6;
                 }
                 break;
+            default:
+                System.out.println("functionType参数错误");
         }
         return result;
     }

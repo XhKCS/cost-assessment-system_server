@@ -163,6 +163,12 @@ public class ProjectController {
             return response;
         }
         boolean isOk = projectBiz.commitBasicInfo(committedProject.getProjectId());
+        if (committedProject.getProjectName().isEmpty() || committedProject.getFunctionDescription().isEmpty()
+                || committedProject.getEvaluatorName().isEmpty()) {
+            response.put("isOk", false);
+            response.put("msg", "请先确认项目基本信息完善，再进行提交");
+            return response;
+        }
         if (isOk) {
             response.put("isOk", true);
             response.put("msg", "项目基本信息提交成功");
@@ -183,6 +189,11 @@ public class ProjectController {
             response.put("msg", "该项目暂未提交基本信息，或已提交功能点评估");
             return response;
         }
+        if (committedProject.getDfp()==0 || committedProject.getUfp()==0 || committedProject.getFpAf()==0) {
+            response.put("isOk", false);
+            response.put("msg", "请先完成功能点评估，再进行提交");
+            return response;
+        }
         boolean isOk = projectBiz.commitFpEvaluation(committedProject.getProjectId());
         if (isOk) {
             response.put("isOk", true);
@@ -191,8 +202,37 @@ public class ProjectController {
             response.put("isOk", false);
             response.put("msg", "项目功能点评估提交失败");
         }
-        committedProject = projectBiz.getProjectById(committedProject.getProjectId());
-        httpServletRequest.getSession().setAttribute("project", committedProject);
+//        committedProject = projectBiz.getProjectById(committedProject.getProjectId());
+//        httpServletRequest.getSession().setAttribute("project", committedProject);
+        return response;
+    }
+
+    @RequestMapping("/commitCostEvaluation")
+    public Map<String, Object> commitCostEvaluation(@RequestBody Map<String, Object> request, HttpServletRequest httpServletRequest) {
+        Map<String, Object> response = new HashMap<>();
+        int projectId = (int) request.get("projectId");
+        Project committedProject = projectBiz.getProjectById(projectId);
+        if (committedProject.getState() != 3) {
+            response.put("isOk", false);
+            response.put("msg", "该项目暂未提交功能点评估，或已提交成本评估");
+            return response;
+        }
+        if (committedProject.getEsdc()==0 || committedProject.getAe()==0 || committedProject.getRsk()==0 ||
+                committedProject.getQualityFactor()==0 || committedProject.getDnc()==0) {
+            response.put("isOk", false);
+            response.put("msg", "请先完成项目成本评估，再进行提交");
+            return response;
+        }
+        boolean isOk = projectBiz.commitFpEvaluation(committedProject.getProjectId());
+        if (isOk) {
+            response.put("isOk", true);
+            response.put("msg", "项目成本评估提交成功");
+        } else {
+            response.put("isOk", false);
+            response.put("msg", "项目成本评估提交失败");
+        }
+//        committedProject = projectBiz.getProjectById(committedProject.getProjectId());
+//        httpServletRequest.getSession().setAttribute("project", committedProject);
         return response;
     }
 

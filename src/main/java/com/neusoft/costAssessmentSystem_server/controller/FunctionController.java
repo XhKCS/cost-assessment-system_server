@@ -56,7 +56,7 @@ public class FunctionController {
         AtomicFunction checkFunction = functionBiz.getFunctionByName(functionName, belongProjectId);
         if (checkFunction != null) {
             response.put("isOk", false);
-            response.put("msg", "该项目名已存在，请更换项目名称");
+            response.put("msg", "该功能名称已存在，请更换功能名称");
             return response;
         }
         AtomicFunction newFunction = new AtomicFunction(functionName, belongProjectId, functionType, complexity);

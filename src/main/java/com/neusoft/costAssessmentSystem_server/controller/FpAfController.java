@@ -37,6 +37,11 @@ public class FpAfController {
             response.put("msg", "不存在该projectId的项目");
             return response;
         }
+        if (methodType != 1 && methodType != 2) {
+            response.put("isOk", false);
+            response.put("msg", "methodType参数有误，应为1或2");
+            return response;
+        }
         if (belongProject.getState() == 4) {
             response.put("isOk", false);
             response.put("msg", "该项目已不能修改功能点评估");
