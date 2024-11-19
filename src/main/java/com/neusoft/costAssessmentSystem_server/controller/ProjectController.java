@@ -141,6 +141,13 @@ public class ProjectController {
             response.put("msg", "该项目名称已存在，修改失败");
             return response;
         }
+        User checkEvaluator = userBiz.getUserByName(updatedProject.getEvaluatorName());
+        if (checkEvaluator == null || !checkEvaluator.getBelongCompany().equals(updatedProject.getBelongCompany())
+                || checkEvaluator.getUserType()!=2) {
+            response.put("isOk", false);
+            response.put("msg", "本公司不存在该名称的评估师");
+            return response;
+        }
         boolean isOk = projectBiz.updateBasicInfo(updatedProject);
         if (isOk) {
             response.put("isOk", true);
