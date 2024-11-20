@@ -177,4 +177,20 @@ public class UserController {
         }
         return response;
     }
+
+    @RequestMapping("/listEvaluatorsByCompany")
+    public Map<String, Object> listEvaluatorsByCompany(@RequestBody Map<String,Object> request) {
+        Map<String,Object> response = new HashMap<>();
+        String belongCompany = (String) request.get("belongCompany");
+        List<User> userList = userBiz.getEvaluatorsByCompany(belongCompany);
+        if (userList != null && !userList.isEmpty()) {
+            System.out.println(userList.size());
+            response.put("userList", userList);
+            response.put("msg", "查询成功");
+        } else {
+            response.put("userList", null);
+            response.put("msg", "查询失败");
+        }
+        return response;
+    }
 }
