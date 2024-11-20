@@ -50,4 +50,8 @@ public class UserBiz {
     public List<User> getUsersByCompany(String belongCompany) {
         return mapper.selectUsersByCompany(belongCompany);
     }
+
+    public List<User> getEvaluatorsByCompany(String belongCompany) {
+        return mapper.selectEvaluatorsByCompany(belongCompany);
+    }
 }

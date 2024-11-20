@@ -64,6 +64,7 @@ public class UserController {
         String password = (String) request.get("password");
         String phoneNumber=(String) request.get("phoneNumber");
         String email = (String) request.get("email");
+        String imgUrl = (String) request.get("imgUrl");
         if (userName.isEmpty() || belongCompany.isEmpty() || password.isEmpty()
          || phoneNumber.isEmpty() || email.isEmpty()) {
             response.put("isOk", false);
@@ -89,7 +90,7 @@ public class UserController {
             Company newCompany = new Company(belongCompany, userName);
             boolean isOk1 = companyBiz.addCompany(newCompany);
             if (isOk1) {
-                User newUser= new User(userName, phoneNumber, email, password, userType, belongCompany);
+                User newUser= new User(userName, phoneNumber, email, password, userType, belongCompany, imgUrl);
                 boolean isOk2 = userBiz.addUser(newUser);
                 if (isOk2) {
                     response.put("isOk", true);
@@ -104,7 +105,7 @@ public class UserController {
                 response.put("msg", "该企业名称不存在");
                 return response;
             }
-            User newUser= new User(userName, phoneNumber, email, password, userType, belongCompany);
+            User newUser= new User(userName, phoneNumber, email, password, userType, belongCompany, imgUrl);
             boolean isOk = userBiz.addUser(newUser);
             if (isOk) {
                 response.put("isOk", true);
@@ -168,6 +169,22 @@ public class UserController {
         String belongCompany = (String) request.get("belongCompany");
         List<User> userList = userBiz.getUsersByCompany(belongCompany);
         if (userList != null && !userList.isEmpty()) {
+            response.put("userList", userList);
+            response.put("msg", "查询成功");
+        } else {
+            response.put("userList", null);
+            response.put("msg", "查询失败");
+        }
+        return response;
+    }
+
+    @RequestMapping("/listEvaluatorsByCompany")
+    public Map<String, Object> listEvaluatorsByCompany(@RequestBody Map<String,Object> request) {
+        Map<String,Object> response = new HashMap<>();
+        String belongCompany = (String) request.get("belongCompany");
+        List<User> userList = userBiz.getEvaluatorsByCompany(belongCompany);
+        if (userList != null && !userList.isEmpty()) {
+            System.out.println(userList.size());
             response.put("userList", userList);
             response.put("msg", "查询成功");
         } else {

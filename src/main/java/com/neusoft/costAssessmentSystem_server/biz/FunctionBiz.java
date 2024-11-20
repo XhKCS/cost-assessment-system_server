@@ -17,6 +17,7 @@ public class FunctionBiz {
     }
 
     public boolean addFunction(AtomicFunction function) {
+        // 记得在Controller层更新对应project
         return mapper.insertFunction(function) > 0;
     }
 
@@ -28,15 +29,17 @@ public class FunctionBiz {
         return mapper.selectFunctionById(functionId);
     }
 
-    public AtomicFunction getFunctionByName(String functionName) {
-        return mapper.selectFunctionByName(functionName);
+    public AtomicFunction getFunctionByName(String functionName, int projectId) {
+        return mapper.selectFunctionByName(functionName, projectId);
     }
 
     public boolean deleteFunctionById(int functionId) {
+        // 记得在Controller层更新对应project
         return mapper.deleteById(functionId) > 0;
     }
 
     public boolean updateFunction(AtomicFunction updatedFunction) {
+        // 记得在Controller层更新对应project
         return mapper.updateFunction(updatedFunction) > 0;
     }
 }
