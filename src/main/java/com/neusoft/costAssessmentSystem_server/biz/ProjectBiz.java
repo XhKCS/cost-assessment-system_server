@@ -2,8 +2,10 @@ package com.neusoft.costAssessmentSystem_server.biz;
 
 import com.neusoft.costAssessmentSystem_server.entity.AtomicFunction;
 import com.neusoft.costAssessmentSystem_server.entity.Project;
+import com.neusoft.costAssessmentSystem_server.entity.Risk;
 import com.neusoft.costAssessmentSystem_server.mapper.FunctionMapper;
 import com.neusoft.costAssessmentSystem_server.mapper.ProjectMapper;
+import com.neusoft.costAssessmentSystem_server.mapper.RiskMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +18,8 @@ public class ProjectBiz {
 
     @Autowired
     private FunctionMapper functionMapper;
-
+    @Autowired
+    private RiskMapper riskMapper;
 
     public boolean createProject(Project project) {
         return projectMapper.insertProject(project) > 0;
@@ -76,5 +79,26 @@ public class ProjectBiz {
 
     public boolean commitComprehensiveCostEvaluation(int projectId) {
         return projectMapper.commitComprehensiveCostEvaluation(projectId) > 0;
+    }
+
+    // risk
+    public List<Risk> getAllRisk() {
+        return riskMapper.selectAllRisks();
+    }
+    public boolean createRisk(Risk risk) {
+        return riskMapper.insertRisk(risk) > 0;
+    }
+    public Risk getRiskByName(String riskName) {
+        return riskMapper.selectRisksByName(riskName);
+    }
+    public List<Risk> getRiskByProjectId(int projectId) {
+        return riskMapper.selectRiskByProjectId(projectId);
+    }
+    public boolean deleteRisk(int riskId) {
+        return riskMapper.deleteRisk(riskId) > 0;
+    }
+
+    public boolean updateRSK(int projectId, double rskValue) {
+        return projectMapper.updateRSK(projectId, rskValue) > 0;
     }
 }

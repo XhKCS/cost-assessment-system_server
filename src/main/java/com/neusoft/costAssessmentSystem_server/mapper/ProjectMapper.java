@@ -56,4 +56,7 @@ public interface ProjectMapper {
     // status:3->4（待综合评估 -> 综合评估已完成） 记得先判断项目状态是否为3
     @Update("update t_project set status=4 where projectId=#{projectId}")
     int commitComprehensiveCostEvaluation(int projectId);
+
+    @Update("update t_project set rsk = #{rsk} where projectId=#{projectId}")
+    int updateRSK(@Param("projectId") int projectId, @Param("rsk") double rsk);
 }
