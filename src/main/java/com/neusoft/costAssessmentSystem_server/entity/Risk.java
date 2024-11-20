@@ -5,6 +5,7 @@ public class Risk {
     private int riskId; //自增
     private String riskName; //不能重名
     private String riskDescription; //风险描述
+
     private int riskNum; //风险取值
 
     public Risk(int projectId, int riskId, String riskName, String riskDescription, int riskNum) {
