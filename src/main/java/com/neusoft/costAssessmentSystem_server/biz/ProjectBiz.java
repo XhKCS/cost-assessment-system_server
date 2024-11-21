@@ -94,6 +94,10 @@ public class ProjectBiz {
         return projectMapper.commitFpEvaluation(projectId) > 0;
     }
 
+    public void modifyQualityFactor(double qualityFactor, Integer projectId) {
+        projectMapper.updateQualityFactor(qualityFactor, projectId);
+    }
+
     public boolean commitComprehensiveCostEvaluation(int projectId) {
         return projectMapper.commitComprehensiveCostEvaluation(projectId) > 0;
     }

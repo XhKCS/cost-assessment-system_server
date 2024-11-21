@@ -61,6 +61,9 @@ public interface ProjectMapper {
     @Update("update t_project set state=4 where projectId=#{projectId}")
     int commitComprehensiveCostEvaluation(int projectId);
 
+    @Update("update t_project set qualityFactor=#{qualityFactor} where projectId=#{projectId}")
+    void updateQualityFactor(@Param("qualityFactor") double qualityFactor, @Param("projectId") Integer projectId);
+
     @Update("update t_project set rsk = #{rsk} where projectId=#{projectId}")
     int updateRSK(@Param("projectId") int projectId, @Param("rsk") double rsk);
 }

@@ -316,6 +316,16 @@ public class ProjectController {
         return response;
     }
 
+    @RequestMapping("/qualityFactor")
+    public Map<String, Object> qualityFactor(@RequestBody Map<String, Object> request) {
+        Map<String, Object> response = new HashMap<>();
+        int projectId = (int) request.get("projectId");
+        double qualityFactor = Double.valueOf((String) request.get("qualityFactor"));
+        projectBiz.modifyQualityFactor(qualityFactor, projectId);
+        response.put("isOk", true);
+        return response;
+    }
+
     // risk
     @RequestMapping("/allRisk")
     public Map<String, Object> allRisk() {
@@ -422,4 +432,5 @@ public class ProjectController {
         }
         return response;
     }
+
 }
