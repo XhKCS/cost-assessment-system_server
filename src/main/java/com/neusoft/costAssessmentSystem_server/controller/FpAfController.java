@@ -29,12 +29,17 @@ public class FpAfController {
         int belongProjectId = (int) request.get("belongProjectId");
         int methodType = (int) request.get("methodType");
         String gscValues = (String) request.get("gscValues"); //GSC权值，14个数字拼接成的长度为14的字符串
-        double sf = (double) request.get("sf");
+        double sf = Double.parseDouble(request.get("sf").toString());
 
         Project belongProject = projectBiz.getProjectById(belongProjectId);
         if (belongProject == null) {
             response.put("isOk", false);
             response.put("msg", "不存在该projectId的项目");
+            return response;
+        }
+        if (methodType != 1 && methodType != 2) {
+            response.put("isOk", false);
+            response.put("msg", "methodType参数有误，应为1或2");
             return response;
         }
         if (belongProject.getState() == 4) {

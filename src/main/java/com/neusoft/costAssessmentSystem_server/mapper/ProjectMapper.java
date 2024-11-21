@@ -20,6 +20,10 @@ public interface ProjectMapper {
     @Select("select * from t_project where evaluatorName=#{evaluatorName} and state!=1")
     List<Project> selectProjectsByEvaluator(String evaluatorName);
 
+    // 选择已进入综合造价评估阶段的项目
+    @Select("select * from t_project where evaluatorName=#{evaluatorName} and state>=3")
+    List<Project> selectProjectsByEvaluator2(String evaluatorName);
+
     @Select("select * from t_project where projectName=#{projectName}")
     Project selectProjectByName(String projectName);
 
@@ -59,4 +63,7 @@ public interface ProjectMapper {
 
     @Update("update t_project set qualityFactor=#{qualityFactor} where projectId=#{projectId}")
     void updateQualityFactor(@Param("qualityFactor") double qualityFactor, @Param("projectId") Integer projectId);
+
+    @Update("update t_project set rsk = #{rsk} where projectId=#{projectId}")
+    int updateRSK(@Param("projectId") int projectId, @Param("rsk") double rsk);
 }
