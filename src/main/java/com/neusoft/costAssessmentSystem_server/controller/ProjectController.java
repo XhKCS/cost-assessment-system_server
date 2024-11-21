@@ -433,4 +433,21 @@ public class ProjectController {
         return response;
     }
 
+    @RequestMapping("/updateRisk")
+    public Map<String, Object> updateRisk(@RequestBody Map<String,String> request) {
+        Map<String, Object> response = new HashMap<>();
+        int riskId = Integer.parseInt(request.get("riskId"));
+        String riskName = request.get("riskName");
+        String riskDescription = request.get("riskDescription");
+        int riskNum = Integer.parseInt(request.get("riskNum"));
+        boolean isOk = projectBiz.updateRisk(riskId, riskName, riskDescription, riskNum);
+        if (isOk) {
+            response.put("isOk", true);
+            response.put("msg", "Risk更新成功");
+        } else {
+            response.put("isOk", false);
+            response.put("msg", "Risk更新失败");
+        }
+        return response;
+    }
 }
