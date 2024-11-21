@@ -107,6 +107,22 @@ public class ProjectController {
         return response;
     }
 
+    // 选择已进入综合造价评估阶段的项目
+    @RequestMapping("/listByEvaluator2")
+    public Map<String, Object> listProjectsByEvaluator2(@RequestBody Map<String,String> request) {
+        Map<String, Object> response = new HashMap<>();
+        String evaluatorName = request.get("evaluatorName");
+        List<Project> projectList = projectBiz.getProjectsByEvaluator2(evaluatorName);
+        if (projectList != null && !projectList.isEmpty()) {
+            response.put("projectList", projectList);
+            response.put("msg", "查询成功");
+        } else {
+            response.put("projectList", null);
+            response.put("msg", "查询失败");
+        }
+        return response;
+    }
+
     @RequestMapping("/getById")
     public Map<String, Object> getProjectById(@RequestBody Map<String, Object> request) {
         Map<String, Object> response = new HashMap<>();

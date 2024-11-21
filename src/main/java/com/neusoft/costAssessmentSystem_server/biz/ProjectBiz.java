@@ -46,6 +46,10 @@ public class ProjectBiz {
     public List<Project> getProjectsByEvaluator(String evaluatorName) {
         return projectMapper.selectProjectsByEvaluator(evaluatorName);
     }
+    // 选择已进入综合造价评估阶段的项目
+    public List<Project> getProjectsByEvaluator2(String evaluatorName) {
+        return projectMapper.selectProjectsByEvaluator2(evaluatorName);
+    }
 
     public List<Project> getAllProjects() {
         return projectMapper.selectAllProjects();
