@@ -60,6 +60,25 @@ public interface ProjectMapper {
     // status:3->4（待综合评估 -> 综合评估已完成） 记得先判断项目状态是否为3
     @Update("update t_project set state=4 where projectId=#{projectId}")
     int commitComprehensiveCostEvaluation(int projectId);
+    @Update("UPDATE t_project " +
+            "SET belongCompany = #{project.belongCompany}, " +
+            "evaluatorName = #{project.evaluatorName}, " +
+            "functionDescription = #{project.functionDescription}, " +
+            "state = #{project.state}, " +
+            "ufp = #{project.ufp}, " +
+            "fpAf = #{project.fpAf}, " +
+            "dfp = #{project.dfp}, " +
+            "ae = #{project.ae}, " +
+            "personMonthRate = #{project.personMonthRate}, " +
+            "dnc = #{project.dnc}, " +
+            "rsk = #{project.rsk}, " +
+            "qualityFactor = #{project.qualityFactor}, " +
+            "esdc = #{project.esdc}, " +
+            "createTime = #{project.createTime} " +
+            "WHERE projectName = #{project.projectName}")
+    int updateProjectByProjectName(@Param("project") Project project);
+
+
 
     @Update("update t_project set qualityFactor=#{qualityFactor} where projectId=#{projectId}")
     void updateQualityFactor(@Param("qualityFactor") double qualityFactor, @Param("projectId") Integer projectId);
