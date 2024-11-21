@@ -1,11 +1,12 @@
 package com.neusoft.costAssessmentSystem_server.controller;
 
-import com.neusoft.costAssessmentSystem_server.biz.*;
+import com.neusoft.costAssessmentSystem_server.biz.CompanyBiz;
 import com.neusoft.costAssessmentSystem_server.biz.ProjectBiz;
-import com.neusoft.costAssessmentSystem_server.biz.*;
+import com.neusoft.costAssessmentSystem_server.biz.UserBiz;
 import com.neusoft.costAssessmentSystem_server.entity.Company;
-import com.neusoft.costAssessmentSystem_server.entity.*;
-import com.neusoft.costAssessmentSystem_server.entity.*;
+import com.neusoft.costAssessmentSystem_server.entity.Project;
+import com.neusoft.costAssessmentSystem_server.entity.Risk;
+import com.neusoft.costAssessmentSystem_server.entity.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -106,6 +107,22 @@ public class ProjectController {
         return response;
     }
 
+    // 选择已进入综合造价评估阶段的项目
+    @RequestMapping("/listByEvaluator2")
+    public Map<String, Object> listProjectsByEvaluator2(@RequestBody Map<String,String> request) {
+        Map<String, Object> response = new HashMap<>();
+        String evaluatorName = request.get("evaluatorName");
+        List<Project> projectList = projectBiz.getProjectsByEvaluator2(evaluatorName);
+        if (projectList != null && !projectList.isEmpty()) {
+            response.put("projectList", projectList);
+            response.put("msg", "查询成功");
+        } else {
+            response.put("projectList", null);
+            response.put("msg", "查询失败");
+        }
+        return response;
+    }
+
     @RequestMapping("/getById")
     public Map<String, Object> getProjectById(@RequestBody Map<String, Object> request) {
         Map<String, Object> response = new HashMap<>();
@@ -139,6 +156,13 @@ public class ProjectController {
         if (checkProject != null && checkProject.getProjectId()!=updatedProject.getProjectId()) {
             response.put("isOk", false);
             response.put("msg", "该项目名称已存在，修改失败");
+            return response;
+        }
+        User checkEvaluator = userBiz.getUserByName(updatedProject.getEvaluatorName());
+        if (checkEvaluator == null || !checkEvaluator.getBelongCompany().equals(updatedProject.getBelongCompany())
+                || checkEvaluator.getUserType()!=2) {
+            response.put("isOk", false);
+            response.put("msg", "本公司不存在该名称的评估师");
             return response;
         }
         boolean isOk = projectBiz.updateBasicInfo(updatedProject);
@@ -288,6 +312,113 @@ public class ProjectController {
         } else {
             response.put("isOk", false);
             response.put("msg", "删除失败");
+        }
+        return response;
+    }
+
+    // risk
+    @RequestMapping("/allRisk")
+    public Map<String, Object> allRisk() {
+        Map<String, Object> response = new HashMap<>();
+//        String riskName = request.get("riskName");
+        List<Risk> riskList = projectBiz.getAllRisk();
+        if (riskList != null && !riskList.isEmpty()) {
+            response.put("riskList", riskList);
+            response.put("msg", "查询成功");
+        } else {
+            response.put("riskList", null);
+            response.put("msg", "查询失败");
+        }
+        return response;
+    }
+    @RequestMapping("/newRisk")
+    public Map<String, Object> createRisk(@RequestBody Map<String,String> request) {
+        Map<String, Object> response = new HashMap<>();
+        int projectId = Integer.parseInt(request.get("projectId"));
+        int riskId = Integer.parseInt(request.get("riskId"));
+        String riskName = request.get("riskName");
+        String riskDescription = request.get("riskDescription");
+        int riskNum = Integer.parseInt(request.get("riskNum"));
+//        if (projectId != 0 || riskId != 0 || riskName.isEmpty()
+//                || riskDescription.isEmpty() || riskNum != 0 ) {
+//            response.put("isOk", false);
+//            response.put("msg", "不能存在空白输入");
+//            return response;
+//        }
+//        Risk checkRisk = projectBiz.getRiskByName(riskName);
+//        if (checkRisk != null) {
+//            response.put("isOk", false);
+//            response.put("msg", "该风险名称已存在");
+//            return response;
+//        }
+        Risk newRisk = new Risk(projectId, riskId, riskName, riskDescription, riskNum);
+        boolean isOk = projectBiz.createRisk(newRisk);
+        if (isOk) {
+            response.put("isOk", true);
+            response.put("msg", "风险添加成功");
+        } else {
+            response.put("isOk", false);
+            response.put("msg", "风险添加失败");
+        }
+        return response;
+    }
+
+    @RequestMapping("/getRiskByName")
+    public Map<String, Object> getRiskByName(@RequestBody Map<String,String> request) {
+        Map<String, Object> response = new HashMap<>();
+        String riskName = request.get("riskName");
+        Risk risk = projectBiz.getRiskByName(riskName);
+        if (risk != null) {
+            response.put("risk", risk);
+            response.put("msg", "查询成功");
+        } else {
+            response.put("risk", null);
+            response.put("msg", "查询失败");
+        }
+        return response;
+    }
+
+    @RequestMapping("/getRiskByProjectId")
+    public Map<String, Object> getRiskByProjectId(@RequestBody Map<String,String> request) {
+        Map<String, Object> response = new HashMap<>();
+        int projectId = Integer.parseInt(request.get("projectId"));
+        List<Risk> riskList = projectBiz.getRiskByProjectId(projectId);
+        if (riskList != null && !riskList.isEmpty()) {
+            response.put("riskList", riskList);
+            response.put("msg", "查询成功");
+        } else {
+            response.put("risk", null);
+            response.put("msg", "查询失败");
+        }
+        return response;
+    }
+    @RequestMapping("/deleteRisk")
+    public Map<String, Object> deleteRisk(@RequestBody Map<String,String> request) {
+        Map<String, Object> response = new HashMap<>();
+        int riskId = Integer.parseInt(request.get("riskId"));
+        boolean isOk = projectBiz.deleteRisk(riskId);
+        if (isOk) {
+            response.put("isOk", true);
+            response.put("msg", "风险删除成功");
+        } else {
+            response.put("isOk", false);
+            response.put("msg", "风险删除失败");
+        }
+        return response;
+    }
+
+    @RequestMapping("/inputRSK")
+    public Map<String, Object> inputRSK(@RequestBody Map<String,String> request) {
+        Map<String, Object> response = new HashMap<>();
+        int projectId = Integer.parseInt(request.get("projectId"));
+        double rsk =  Double.parseDouble(request.get("rsk"));
+        boolean isOk = projectBiz.updateRSK(projectId, rsk);
+        if (isOk) {
+            response.put("isOk", true);
+            response.put("msg", "RSK添加成功");
+        } else {
+            response.put("isOk", false);
+            response.put("msg", "RSK添加失败");
         }
         return response;
     }

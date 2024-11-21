@@ -2,7 +2,6 @@ package com.neusoft.costAssessmentSystem_server.entity;
 
 import com.neusoft.costAssessmentSystem_server.util.DateUtil;
 
-
 public class Company {
     private String companyName; //企业名称，不能重名
     private String managerName; // 企业管理员名称

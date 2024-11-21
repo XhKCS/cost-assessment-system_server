@@ -191,7 +191,7 @@ public class FunctionController {
             return response;
         }
         AtomicFunction checkFunction = functionBiz.getFunctionByName(updatedFunction.getFunctionName(), updatedFunction.getBelongProjectId());
-        if (checkFunction != null) {
+        if (checkFunction != null && checkFunction.getFunctionId()!=updatedFunction.getFunctionId()) {
             response.put("isOk", false);
             response.put("msg", "该功能名称已存在，更新失败");
             return response;

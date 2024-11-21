@@ -1,6 +1,6 @@
 package com.neusoft.costAssessmentSystem_server.mapper;
 
-import com.neusoft.costAssessmentSystem_server.entity.*;
+import com.neusoft.costAssessmentSystem_server.entity.Project;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
@@ -19,6 +19,10 @@ public interface ProjectMapper {
 
     @Select("select * from t_project where evaluatorName=#{evaluatorName} and state!=1")
     List<Project> selectProjectsByEvaluator(String evaluatorName);
+
+    // 选择已进入综合造价评估阶段的项目
+    @Select("select * from t_project where evaluatorName=#{evaluatorName} and state>=3")
+    List<Project> selectProjectsByEvaluator2(String evaluatorName);
 
     @Select("select * from t_project where projectName=#{projectName}")
     Project selectProjectByName(String projectName);
@@ -73,6 +77,9 @@ public interface ProjectMapper {
             "createTime = #{project.createTime} " +
             "WHERE projectName = #{project.projectName}")
     int updateProjectByProjectName(@Param("project") Project project);
+
+
+
+    @Update("update t_project set rsk = #{rsk} where projectId=#{projectId}")
+    int updateRSK(@Param("projectId") int projectId, @Param("rsk") double rsk);
 }
-
-
