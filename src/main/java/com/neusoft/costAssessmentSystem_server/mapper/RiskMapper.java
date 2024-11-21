@@ -10,7 +10,7 @@ import java.util.List;
 
 @Mapper
 public interface RiskMapper {
-    @Insert("insert into t_risk values (#{projectId}, #{riskId}, #{riskName}, #{riskDescription}, #{riskNum})")
+    @Insert("insert into t_risk values (#{projectId}, 0, #{riskName}, #{riskDescription}, #{riskNum})")
     int insertRisk(Risk risk);
     @Select("select * from t_risk")
     List<Risk> selectAllRisks();

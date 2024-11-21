@@ -72,7 +72,7 @@ public interface ProjectMapper {
             "dnc = #{project.dnc}, " +
             "rsk = #{project.rsk}, " +
             "qualityFactor = #{project.qualityFactor}, " +
-            "esdc = #{project.esdc}, " +
+            "esdc = #{project.esdc} " +
             "WHERE projectId = #{project.projectId}")
     int updateProjectByProjectName(@Param("project") Project project);
 

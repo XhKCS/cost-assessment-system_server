@@ -345,7 +345,7 @@ public class ProjectController {
     public Map<String, Object> createRisk(@RequestBody Map<String,String> request) {
         Map<String, Object> response = new HashMap<>();
         int projectId = Integer.parseInt(request.get("projectId"));
-        int riskId = Integer.parseInt(request.get("riskId"));
+//        int riskId = Integer.parseInt(request.get("riskId"));
         String riskName = request.get("riskName");
         String riskDescription = request.get("riskDescription");
         int riskNum = Integer.parseInt(request.get("riskNum"));
@@ -361,7 +361,7 @@ public class ProjectController {
 //            response.put("msg", "该风险名称已存在");
 //            return response;
 //        }
-        Risk newRisk = new Risk(projectId, riskId, riskName, riskDescription, riskNum);
+        Risk newRisk = new Risk(projectId, 0, riskName, riskDescription, riskNum);
         boolean isOk = projectBiz.createRisk(newRisk);
         if (isOk) {
             response.put("isOk", true);
