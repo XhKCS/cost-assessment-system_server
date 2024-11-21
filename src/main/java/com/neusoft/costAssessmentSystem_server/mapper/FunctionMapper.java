@@ -1,6 +1,7 @@
 package com.neusoft.costAssessmentSystem_server.mapper;
 
 import com.neusoft.costAssessmentSystem_server.entity.AtomicFunction;
+import com.neusoft.costAssessmentSystem_server.entity.*;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
