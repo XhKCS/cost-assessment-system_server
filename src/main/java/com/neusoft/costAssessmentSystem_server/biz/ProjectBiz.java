@@ -122,6 +122,12 @@ public class ProjectBiz {
     public boolean updateRSK(int projectId, double rskValue) {
         return projectMapper.updateRSK(projectId, rskValue) > 0;
     }
+
+    //工作量Ae
+    public boolean updateAE(int projectId, double aeValue) {
+        return projectMapper.updateAE(projectId, aeValue) > 0;
+    }
+
     public boolean updateRisk(int riskId, String riskName, String riskDescription, int riskNum) {
         return riskMapper.updateRisk(riskId, riskName, riskDescription, riskNum) > 0;
     }
