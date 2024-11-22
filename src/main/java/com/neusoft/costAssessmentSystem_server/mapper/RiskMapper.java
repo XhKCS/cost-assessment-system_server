@@ -2,6 +2,9 @@ package com.neusoft.costAssessmentSystem_server.mapper;
 
 import com.neusoft.costAssessmentSystem_server.entity.Project;
 import com.neusoft.costAssessmentSystem_server.entity.Risk;
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
