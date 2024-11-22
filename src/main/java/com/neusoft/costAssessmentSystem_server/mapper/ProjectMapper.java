@@ -82,4 +82,7 @@ public interface ProjectMapper {
 
     @Update("update t_project set rsk = #{rsk} where projectId=#{projectId}")
     int updateRSK(@Param("projectId") int projectId, @Param("rsk") double rsk);
+
+    @Update("update t_project set ae = #{ae} where projectId=#{projectId}")
+    int updateAE(@Param("projectId") int projectId, @Param("ae") double ae);
 }
