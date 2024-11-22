@@ -62,7 +62,8 @@ public interface ProjectMapper {
     int commitComprehensiveCostEvaluation(int projectId);
 
     @Update("UPDATE t_project " +
-            "SET evaluatorName = #{project.evaluatorName}, " +
+            "SET projectName = #{project.projectName}, " +
+            "evaluatorName = #{project.evaluatorName}, " +
             "functionDescription = #{project.functionDescription}, " +
             "ufp = #{project.ufp}, " +
             "fpAf = #{project.fpAf}, " +
