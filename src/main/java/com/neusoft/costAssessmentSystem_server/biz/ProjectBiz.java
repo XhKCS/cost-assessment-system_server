@@ -94,6 +94,10 @@ public class ProjectBiz {
         return projectMapper.commitFpEvaluation(projectId) > 0;
     }
 
+    public void modifyQualityFactor(double qualityFactor, Integer projectId) {
+        projectMapper.updateQualityFactor(qualityFactor, projectId);
+    }
+
     public boolean commitComprehensiveCostEvaluation(int projectId) {
         return projectMapper.commitComprehensiveCostEvaluation(projectId) > 0;
     }
@@ -122,5 +126,9 @@ public class ProjectBiz {
     //工作量Ae
     public boolean updateAE(int projectId, double aeValue) {
         return projectMapper.updateAE(projectId, aeValue) > 0;
+    }
+
+    public boolean updateRisk(int riskId, String riskName, String riskDescription, int riskNum) {
+        return riskMapper.updateRisk(riskId, riskName, riskDescription, riskNum) > 0;
     }
 }

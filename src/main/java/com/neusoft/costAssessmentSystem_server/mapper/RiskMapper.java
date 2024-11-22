@@ -5,6 +5,7 @@ import com.neusoft.costAssessmentSystem_server.entity.Risk;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
@@ -18,7 +19,9 @@ public interface RiskMapper {
     Risk selectRisksByName(String riskName);
     @Select("select * from t_risk where projectId=#{projectId}")
     List<Risk> selectRiskByProjectId(int projectId);
-    @Select("select * from t_risk where riskId=#{riskId}")
+    @Delete("delete from t_risk where riskId=#{riskId}")
     int deleteRisk(int riskId);
+    @Update("update t_risk SET riskName=#{riskName}, riskDescription=#{riskDescription}, riskNum=#{riskNum} where riskId=#{riskId}")
+    int updateRisk(@Param("riskId") int riskId, @Param("riskName") String riskName, @Param("riskDescription") String riskDescription, @Param("riskNum") int riskNum);
 
 }

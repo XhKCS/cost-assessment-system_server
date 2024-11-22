@@ -316,6 +316,16 @@ public class ProjectController {
         return response;
     }
 
+    @RequestMapping("/qualityFactor")
+    public Map<String, Object> qualityFactor(@RequestBody Map<String, Object> request) {
+        Map<String, Object> response = new HashMap<>();
+        int projectId = (int) request.get("projectId");
+        double qualityFactor = Double.valueOf((String) request.get("qualityFactor"));
+        projectBiz.modifyQualityFactor(qualityFactor, projectId);
+        response.put("isOk", true);
+        return response;
+    }
+
     // risk
     @RequestMapping("/allRisk")
     public Map<String, Object> allRisk() {
@@ -419,6 +429,24 @@ public class ProjectController {
         } else {
             response.put("isOk", false);
             response.put("msg", "RSK添加失败");
+        }
+        return response;
+    }
+
+    @RequestMapping("/updateRisk")
+    public Map<String, Object> updateRisk(@RequestBody Map<String,String> request) {
+        Map<String, Object> response = new HashMap<>();
+        int riskId = Integer.parseInt(request.get("riskId"));
+        String riskName = request.get("riskName");
+        String riskDescription = request.get("riskDescription");
+        int riskNum = Integer.parseInt(request.get("riskNum"));
+        boolean isOk = projectBiz.updateRisk(riskId, riskName, riskDescription, riskNum);
+        if (isOk) {
+            response.put("isOk", true);
+            response.put("msg", "Risk更新成功");
+        } else {
+            response.put("isOk", false);
+            response.put("msg", "Risk更新失败");
         }
         return response;
     }
